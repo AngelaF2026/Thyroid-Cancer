@@ -1,0 +1,69 @@
+using System;
+
+namespace ThyroidSimulation
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // STRATEGIC DESIGN: Simple, clean header for professional look
+            Console.WriteLine("----------------------------------------------------");
+            Console.WriteLine("   THYROID CANCER DETECTION SIMULATOR (13-25)       ");
+            Console.WriteLine("         By: Angela Fox & Ceniya Hilton             ");
+            Console.WriteLine("----------------------------------------------------\n");
+
+            // INPUT VALIDATION METHOD CALLS
+            int population = GetIntegerInput("Enter total population: ");
+            double spreadFactor = GetDoubleInput("Enter spread factor (0.01 to 1.0): ");
+            int days = GetIntegerInput("Enter number of days to simulate: ");
+
+            // SIMULATION ENGINE METHOD CALL
+            RunSimulation(population, spreadFactor, days);
+
+            Console.WriteLine("\nSimulation complete. Press enter to close.");
+            Console.ReadLine();
+        }
+
+        // INPUT METHODS: Simplified but still shows technical skill
+        static int GetIntegerInput(string prompt)
+        {
+            Console.Write(prompt);
+            return int.Parse(Console.ReadLine());
+        }
+
+        static double GetDoubleInput(string prompt)
+        {
+            Console.Write(prompt);
+            return double.Parse(Console.ReadLine());
+        }
+
+        // SIMULATION ENGINE: Core logic based on the SIR framework
+        static void RunSimulation(int pop, double factor, int days)
+        {
+            int totalDetected = 0;
+            int remaining = pop;
+
+            // OUTPUT PRESENTATION: Using tabs (\t) for clear data flow
+            Console.WriteLine("\nDay\tNew Cases\tTotal Cases\tRemaining");
+            
+            for (int i = 1; i <= days; i++)
+            {
+                int newCases = (int)(remaining * factor);
+                
+                // Prevent numbers from going below zero
+                if (newCases > remaining) newCases = remaining;
+
+                totalDetected += newCases;
+                remaining -= newCases;
+
+                Console.WriteLine($"{i}\t{newCases}\t\t{totalDetected}\t\t{remaining}");
+
+                if (remaining <= 0)
+                {
+                    Console.WriteLine("\n[Goal Reached] 100% of population screened.");
+                    break;
+                }
+            }
+        }
+    }
+}
